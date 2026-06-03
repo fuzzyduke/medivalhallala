@@ -1,0 +1,19 @@
+{
+  "name": "medical",
+  "version": "1.0.0",
+  "description": "MediValhalla - Modern Medical & Scientific Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "puppeteer-core": "^25.1.0",
+    "sqlite3": "^5.1.7",
+    "uuid": "^9.0.1"
+  },
+  "private": true
+}

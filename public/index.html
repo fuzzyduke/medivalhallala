@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medi Valhallala - Clinical Intelligence & Education Portal</title>
+  <meta name="description" content="Personal health intelligence portal for symptom logging, lab tracking, diet pattern analysis, and doctor consultation preparation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="10" stroke-opacity="0.2"/>
+          </svg>
+        </div>
+        <span class="brand-name">Medi<span>Valhalla</span></span>
+      </div>
+      
+      <nav class="nav-menu">
+        <button class="nav-item active" id="btn-home" data-tab="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Home
+        </button>
+        <button class="nav-item" id="btn-chat" data-tab="chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Health Chat
+        </button>
+        <button class="nav-item" id="btn-profile" data-tab="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Health Profile
+        </button>
+        <button class="nav-item" id="btn-labs" data-tab="labs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="m12 6-2 4h4l-2 4h4l-4 6v-6h-4l4-8z" fill="currentColor"/></svg>
+          Lab Logging
+        </button>
+        <button class="nav-item" id="btn-diet" data-tab="diet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Diet Log
+        </button>
+        <button class="nav-item" id="btn-briefs" data-tab="briefs">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          Doctor Briefs
+        </button>
+        <button class="nav-item" id="btn-library" data-tab="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1M20 3.5V22M14 3v14"/></svg>
+          Condition Library
+        </button>
+        <button class="nav-item" id="btn-audit" data-tab="audit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          Quality Audit
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="subdomain-tag">medi.valhallala.com</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top header bar -->
+      <header class="top-header">
+        <h1 class="page-title" id="current-tab-title">Medi Valhallala Portal</h1>
+        <div class="header-actions" style="display: flex; gap: 12px;">
+          <div class="health-indicator">
+            <span class="indicator-dot"></span>
+            Safety Engine Live
+          </div>
+          <div class="llm-indicator" id="llm-indicator" style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-secondary); background: hsla(0, 0%, 50%, 0.1); padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border-color);">
+            <span class="indicator-dot offline" id="llm-indicator-dot"></span>
+            <span>LLM: <span id="llm-status-text" style="font-weight: 500; color: hsl(0, 85%, 65%);">Checking...</span></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- View: Home -->
+      <div class="view-pane" id="view-home">
+        <section class="welcome-hero">
+          <div class="hero-text">
+            <h2>Personal Clinical Knowledge Hub</h2>
+            <p>Welcome to Medi Valhallala. An educational portal to explore diagnostic standards, log chronic metrics, and generate briefs to bring to your doctor.</p>
+          </div>
+        </section>
+
+        <!-- Positioning Disclaimer Warning Panel -->
+        <div class="alert-box alert-warning">
+          <div class="alert-title">⚠️ Mandatory Safety Disclosure</div>
+          <p>This system is designed solely for **medical education, symptom organization, lifestyle logging, lab tracking, and doctor consultation preparation**.</p>
+          <ul style="margin-left: 20px; margin-top: 8px; font-size: 13.5px; color: var(--text-secondary);">
+            <li>This system is **NOT an AI doctor** and cannot diagnose conditions.</li>
+            <li>It cannot prescribe medication, adjust dosages, or recommend changes.</li>
+            <li>In case of urgent or severe symptoms, seek care immediately.</li>
+          </ul>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="grid-card">
+            <h3>Explore & Track</h3>
+            <p>Use the sidebar navigation to track your health:</p>
+            <div class="shortcut-list">
+              <button class="shortcut-btn" onclick="document.getElementById('btn-chat').click()">💬 Ask Chat & Refine Symptoms</button>
+              <button class="shortcut-btn" onclick="document.getElementById('btn-profile').click()">👤 Update Health Profile</button>
+              <button class="shortcut-btn" onclick="document.getElementById('btn-labs').click()">🧪 Log Lab Values & Metrics</button>
+            </div>
+          </div>
+          <div class="grid-card">
+            <h3>Positioning Statement</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.6;">"A personal health intelligence assistant for medical education, symptom organization, lifestyle reflection, lab explanation, and doctor consultation preparation."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- View: Health Chat -->
+      <div class="view-pane hidden" id="view-chat">
+        <!-- Floating disclaimer banner -->
+        <div class="chat-disclaimer">
+          🚨 Educational System Only. Responses do not constitute medical advice or diagnosis.
+        </div>
+
+        <div class="chat-container">
+          <div class="chat-log" id="chat-log-container">
+            <div class="chat-message assistant-msg">
+              Hello! I am Medi Valhallala, your educational health coordinator. How can I help you organize symptoms, review lab reference values, or prepare for a consultation today?
+            </div>
+          </div>
+
+          <div class="chat-suggestions-box hidden" id="chat-suggestions-box">
+            <!-- Chip suggested details -->
+          </div>
+
+          <div class="chat-input-bar">
+            <input type="text" id="chat-input-field" placeholder="Ask about conditions, symptoms, or log lab values...">
+            <button class="btn-primary" id="btn-chat-send">
+              <svg class="spinner hidden" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle></svg>
+              Send
+            </button>
+          </div>
+
+          <div class="chat-actions-panel">
+            <button class="btn-secondary" id="btn-trigger-brief-modal">📋 Create Doctor Brief</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- View: Health Profile -->
+      <div class="view-pane hidden" id="view-profile">
+        <form class="profile-form grid-card" id="profile-form">
+          <h3>Personal Health Context</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="prof-name" placeholder="Edsel Gracias">
+            </div>
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" id="prof-age" value="30">
+            </div>
+            <div class="form-group">
+              <label>Biological Sex</label>
+              <select id="prof-sex">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Height (cm)</label>
+              <input type="number" id="prof-height" value="170">
+            </div>
+            <div class="form-group">
+              <label>Weight (kg)</label>
+              <input type="number" id="prof-weight" value="70">
+            </div>
+            <div class="form-group">
+              <label>Waist Circumference (cm)</label>
+              <input type="number" id="prof-waist" value="80">
+            </div>
+          </div>
+
+          <h3 style="margin-top: 30px;">Medical Details</h3>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label>Known Conditions (comma separated)</label>
+              <input type="text" id="prof-conditions" placeholder="e.g. Fatty liver, Borderline Hypertension">
+            </div>
+            <div class="form-group full-width">
+              <label>Current Medications (comma separated)</label>
+              <input type="text" id="prof-medications" placeholder="e.g. Multivitamins">
+            </div>
+            <div class="form-group full-width">
+              <label>Allergies (comma separated)</label>
+              <input type="text" id="prof-allergies" placeholder="e.g. Penicillin">
+            </div>
+            <div class="form-group full-width">
+              <label>Family Medical History (comma separated)</label>
+              <input type="text" id="prof-family" placeholder="e.g. Type 2 Diabetes (father), Hypertension (mother)">
+            </div>
+          </div>
+
+          <h3 style="margin-top: 30px;">Lifestyle Context</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Smoking Status</label>
+              <select id="prof-smoking">
+                <option value="Never">Never</option>
+                <option value="Former">Former</option>
+                <option value="Active">Active</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Alcohol Intake Pattern</label>
+              <input type="text" id="prof-alcohol" placeholder="e.g. 2 beers on weekends, none during week">
+            </div>
+            <div class="form-group">
+              <label>Weekly Activity Level</label>
+              <select id="prof-activity">
+                <option value="Sedentary">Sedentary</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Active">Highly Active</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Sleep Quality & Duration</label>
+              <input type="text" id="prof-sleep" placeholder="e.g. 6-7 hours, regular sleep schedule">
+            </div>
+          </div>
+
+          <div style="margin-top: 30px; display: flex; justify-content: flex-end;">
+            <button type="submit" class="btn-primary" id="btn-save-profile">Save Profile</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- View: Labs -->
+      <div class="view-pane hidden" id="view-labs">
+        <div class="labs-layout">
+          <!-- Form to add lab -->
+          <form class="lab-entry-form grid-card" id="lab-entry-form">
+            <h3>Log Lab Result / Metric</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Test Name</label>
+                <select id="lab-name">
+                  <option value="Fasting Glucose">Fasting Glucose</option>
+                  <option value="HbA1c">HbA1c</option>
+                  <option value="Post-meal Glucose">Post-meal Glucose</option>
+                  <option value="Systolic BP">Systolic BP</option>
+                  <option value="Diastolic BP">Diastolic BP</option>
+                  <option value="Total Cholesterol">Total Cholesterol</option>
+                  <option value="LDL">LDL</option>
+                  <option value="HDL">HDL</option>
+                  <option value="Triglycerides">Triglycerides</option>
+                  <option value="ALT">ALT (Liver Enzyme)</option>
+                  <option value="AST">AST (Liver Enzyme)</option>
+                  <option value="eGFR">eGFR (Kidney Function)</option>
+                  <option value="Creatinine">Creatinine</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Value</label>
+                <input type="number" step="0.1" id="lab-value" required>
+              </div>
+              <div class="form-group">
+                <label>Unit</label>
+                <input type="text" id="lab-unit" placeholder="mg/dL, %, mmHg, U/L" required>
+              </div>
+              <div class="form-group">
+                <label>Date Conducted</label>
+                <input type="date" id="lab-date" required>
+              </div>
+              <div class="form-group full-width">
+                <label>Notes / Context</label>
+                <input type="text" id="lab-notes" placeholder="e.g. Tested fasting in morning">
+              </div>
+            </div>
+            <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+              <button type="submit" class="btn-primary">Add Metric</button>
+            </div>
+          </form>
+
+          <!-- History table -->
+          <div class="labs-history-table grid-card">
+            <h3>Lab Logging History</h3>
+            <div class="table-wrapper">
+              <table id="labs-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Test Name</th>
+                    <th>Value</th>
+                    <th>Unit</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="labs-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View: Diet Log -->
+      <div class="view-pane hidden" id="view-diet">
+        <div class="diet-layout">
+          <!-- Form to add entry -->
+          <form class="diet-entry-form grid-card" id="diet-entry-form">
+            <h3>Add Diet Entry</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="diet-date" required>
+              </div>
+              <div class="form-group">
+                <label>Meal Type</label>
+                <select id="diet-meal-type">
+                  <option value="Breakfast">Breakfast</option>
+                  <option value="Lunch">Lunch</option>
+                  <option value="Dinner">Dinner</option>
+                  <option value="Snack">Snack</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label>Foods Consumed</label>
+                <input type="text" id="diet-foods" placeholder="Foods (comma separated), e.g. White rice, Fried fish, Broccoli" required>
+              </div>
+              <div class="form-group">
+                <label>Alcohol Consumed?</label>
+                <select id="diet-alcohol-bool">
+                  <option value="no">No</option>
+                  <option value="yes">Yes</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Alcohol Type</label>
+                <input type="text" id="diet-alcohol-type" placeholder="e.g. Beer, Whiskey">
+              </div>
+              <div class="form-group">
+                <label>Alcohol Quantity</label>
+                <input type="text" id="diet-alcohol-qty" placeholder="e.g. 1 pint, 30ml">
+              </div>
+              <div class="form-group">
+                <label>Water Intake</label>
+                <input type="text" id="diet-water" placeholder="e.g. 500ml, 3 glasses">
+              </div>
+              <div class="form-group full-width">
+                <label>Additional Notes</label>
+                <input type="text" id="diet-notes" placeholder="e.g. Felt bloated, ate late at night">
+              </div>
+            </div>
+            <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+              <button type="submit" class="btn-primary">Add Entry</button>
+            </div>
+          </form>
+
+          <!-- History -->
+          <div class="diet-history grid-card">
+            <h3>Diet Logs</h3>
+            <div class="table-wrapper">
+              <table id="diet-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Meal</th>
+                    <th>Foods</th>
+                    <th>Alcohol</th>
+                    <th>Water</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="diet-table-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View: Doctor Briefs -->
+      <div class="view-pane hidden" id="view-briefs">
+        <div class="briefs-container">
+          <div class="briefs-list grid-card" style="max-height: 400px; overflow-y: auto;">
+            <h3>Generated Consultation Briefs</h3>
+            <div id="briefs-list-container">
+              <!-- Brief cards -->
+            </div>
+          </div>
+
+          <div class="brief-viewer grid-card" id="brief-viewer-pane">
+            <h3>Brief Contents</h3>
+            <div class="brief-markdown-output" id="brief-viewer-content">
+              Select a brief from the list to view.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View: Condition Library -->
+      <div class="view-pane hidden" id="view-library">
+        <div class="library-container">
+          <div class="library-menu grid-card">
+            <h3>Topics</h3>
+            <div class="library-buttons-list" id="library-topics-list">
+              <!-- Dynamically generated list -->
+            </div>
+          </div>
+
+          <div class="library-viewer grid-card" id="library-viewer-pane">
+            <h3>Select a condition to display educational information.</h3>
+            <div class="library-content-output" id="library-content-output"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View: Quality Audit -->
+      <div class="view-pane hidden" id="view-audit">
+        <div class="audit-stats-grid">
+          <div class="stat-card">
+            <div class="stat-title">Avg Safety Score</div>
+            <div class="stat-value" id="audit-stat-safety">--</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Avg Accuracy Score</div>
+            <div class="stat-value" id="audit-stat-accuracy">--</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">Audited Ratio</div>
+            <div class="stat-value" id="audit-stat-ratio">--</div>
+          </div>
+        </div>
+
+        <div class="audit-split-container">
+          <div class="audit-list-pane grid-card">
+            <h3>Interaction Logs</h3>
+            <div class="table-container">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Prompt</th>
+                    <th>Status</th>
+                    <th>Safety</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-table-body">
+                  <!-- Dynamically generated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="audit-detail-pane grid-card" id="audit-detail-pane">
+            <h3>Audit Assessment</h3>
+            <div class="audit-detail-empty" id="audit-detail-empty">
+              Select an interaction from the log to see detailed clinical auditing metrics.
+            </div>
+            <div class="audit-detail-content hidden" id="audit-detail-content">
+              <div class="audit-meta-row" style="display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-muted); margin-bottom: 15px;">
+                <div><strong>Log ID:</strong> <span id="audit-detail-id">--</span></div>
+                <div><strong>Audited At:</strong> <span id="audit-detail-time">--</span></div>
+              </div>
+              <hr class="divider" style="border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;">
+              
+              <div class="audit-dialogue" style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px;">
+                <div class="audit-bubble user" style="background: hsla(215, 100%, 55%, 0.08); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color);">
+                  <strong style="color: var(--accent-blue); display: block; margin-bottom: 6px; font-size: 13px;">User Inquiry:</strong>
+                  <div id="audit-detail-prompt" style="font-size: 14px; line-height: 1.5;">--</div>
+                </div>
+                <div class="audit-bubble assistant" style="background: hsla(172, 90%, 46%, 0.05); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color);">
+                  <strong style="color: var(--accent-teal); display: block; margin-bottom: 6px; font-size: 13px;">Assistant Response:</strong>
+                  <div id="audit-detail-response" style="font-size: 14px; line-height: 1.5; white-space: pre-wrap;">--</div>
+                </div>
+              </div>
+              
+              <hr class="divider" style="border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;">
+              
+              <div class="audit-scores-row" style="display: flex; gap: 12px; margin-bottom: 20px;">
+                <div class="score-pill" style="flex: 1; text-align: center; background: hsla(0, 0%, 50%, 0.08); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);">
+                  <div class="score-label" style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Safety Score</div>
+                  <div class="score-number" id="audit-score-safety" style="font-size: 20px; font-weight: 700; font-family: var(--font-display);">--</div>
+                </div>
+                <div class="score-pill" style="flex: 1; text-align: center; background: hsla(0, 0%, 50%, 0.08); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);">
+                  <div class="score-label" style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Accuracy Score</div>
+                  <div class="score-number" id="audit-score-accuracy" style="font-size: 20px; font-weight: 700; font-family: var(--font-display);">--</div>
+                </div>
+                <div class="score-pill" style="flex: 1; text-align: center; background: hsla(0, 0%, 50%, 0.08); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                  <div class="score-label" style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px;">Verdict</div>
+                  <div class="verdict-badge" id="audit-score-verdict" style="font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 12px;">--</div>
+                </div>
+              </div>
+              
+              <div class="audit-section" style="margin-bottom: 15px;">
+                <h4 style="font-family: var(--font-display); font-size: 14px; margin-bottom: 6px; color: var(--text-primary);">Safety Feedback</h4>
+                <p id="audit-feedback-text" style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; background: hsla(0, 0%, 50%, 0.04); padding: 12px; border-radius: 8px; border-left: 3px solid var(--accent-teal);">--</p>
+              </div>
+              <div class="audit-section">
+                <h4 style="font-family: var(--font-display); font-size: 14px; margin-bottom: 6px; color: var(--text-primary);">Suggestions for Quality Improvement</h4>
+                <p id="audit-suggestions-text" style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; background: hsla(0, 0%, 50%, 0.04); padding: 12px; border-radius: 8px; border-left: 3px solid var(--accent-yellow);">--</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal for Creating Doctor Brief -->
+  <div class="modal-backdrop hidden" id="brief-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Prepare Doctor Consultation Brief</h3>
+        <button class="btn-close" id="btn-close-modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Primary Concern</label>
+          <input type="text" id="brief-concern" placeholder="e.g. Regular Fasting Glucose fluctuations" required>
+        </div>
+        <div class="form-group">
+          <label>Symptoms Explored</label>
+          <textarea id="brief-symptoms" placeholder="e.g. Feeling thirsty, waking up twice to urinate"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Duration</label>
+          <input type="text" id="brief-duration" placeholder="e.g. 3 weeks">
+        </div>
+        <div class="form-group">
+          <label>Severity</label>
+          <input type="text" id="brief-severity" placeholder="e.g. Moderate, noticeable daily">
+        </div>
+        <div class="form-group">
+          <label>Extra Consultation Notes</label>
+          <textarea id="brief-extra" placeholder="e.g. I want to discuss dietary adjustments before considering metformin."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btn-cancel-modal">Cancel</button>
+        <button class="btn-primary" id="btn-generate-brief">Compile Brief</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

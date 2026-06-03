@@ -1,0 +1,25 @@
+services:
+  medical:
+    container_name: medical-service
+    build: .
+    restart: unless-stopped
+    env_file: /srv/secrets/medical.env
+
+    ports:
+      - "127.0.0.1:8094:3000"
+
+    # 🚀 Resources: Compose-enforced limits
+    mem_limit: 256m
+    cpus: 0.5
+
+    # ✅ Healthcheck
+    healthcheck:
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:3000/health >/dev/null 2>&1 || exit 1" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  proxy:
+    external: true
