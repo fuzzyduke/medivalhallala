@@ -47,3 +47,16 @@ This application is deployed on a Contabo VPS. The `docker-compose.yml` file is 
 A host Nginx reverse proxy handles SSL termination (via Cloudflare) and forwards traffic for `medi.valhallala.com` to the container on `127.0.0.1:8094`.
 
 Secrets are injected dynamically into `/srv/secrets/medical.env` on the VPS to prevent API keys from leaking into the repository.
+
+---
+
+## 📚 DOX Methodology Documentation
+
+This repository follows the DOX methodology to ensure that future plans and medical safety boundaries are preserved.
+
+- [DOX Methodology](DOX.md)
+- [Project Brief](docs/project-brief.md)
+- [Current State](docs/current-state.md)
+- [Roadmap](docs/roadmap.md)
+- [Architecture](docs/architecture.md)
+- [Implementation Notes](docs/implementation-notes.md)
